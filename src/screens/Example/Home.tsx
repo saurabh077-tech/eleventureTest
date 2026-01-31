@@ -9,13 +9,18 @@ import {
   FlatList,
   Dimensions,
   ActivityIndicator,
+  TouchableOpacity,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { storage } from "@/App";
+
 
 const { width } = Dimensions.get("window");
 
 const Home = () => {
-  const [getDashboard, { isLoading }] = useGetdashboardMutation();
+  const navigation = useNavigation<any>();
 
+  const [getDashboard, { isLoading }] = useGetdashboardMutation();
   const [user, setUser] = useState<any>(null);
   const [dashboard, setDashboard] = useState<any>(null);
 
@@ -37,6 +42,18 @@ const Home = () => {
     getdata();
   }, []);
 
+  const handleSignOut = () => {
+    // remove token
+    storage.delete("token");
+    storage.delete("user");
+
+    // reset navigation
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "Login" }],
+    });
+  };
+
   if (isLoading) {
     return (
       <View style={styles.loader}>
@@ -53,6 +70,10 @@ const Home = () => {
         <Text style={styles.userText}>User ID: {user?.userid}</Text>
         <Text style={styles.userText}>Name: {user?.name}</Text>
         <Text style={styles.userText}>Mobile: {user?.mobile}</Text>
+
+        <TouchableOpacity style={styles.logoutBtn} onPress={handleSignOut}>
+          <Text style={styles.logoutText}>Sign Out</Text>
+        </TouchableOpacity>
       </View>
 
       {/* CAROUSEL */}
@@ -61,7 +82,7 @@ const Home = () => {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(_, index) => index.toString()}
         style={styles.carousel}
         renderItem={({ item }) => (
           <Image source={{ uri: item }} style={styles.banner} />
@@ -69,9 +90,10 @@ const Home = () => {
       />
 
       {/* STUDENTS */}
-      <View style={styles.card}>
+      <View style={[styles.card,{backgroundColor:dashboard?.color?.dynamic_color ?? 0}]}>
         <Text style={styles.sectionTitle}>Students</Text>
-        <View style={styles.row}>
+
+        <View style={[styles.row,]}>
           <View style={styles.statBox}>
             <Text style={styles.statValue}>
               {dashboard?.student?.Boy ?? 0}
@@ -114,11 +136,19 @@ const Home = () => {
     </ScrollView>
   );
 };
+
 export default Home;
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f5f5f5",
+  },
+
+  loader: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
   },
 
   card: {
@@ -129,15 +159,22 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
 
-  userName: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#fff",
-  },
-
   userText: {
     color: "#000",
     marginTop: 4,
+  },
+
+  logoutBtn: {
+    marginTop: 16,
+    backgroundColor: "#59036A",
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+
+  logoutText: {
+    color: "#fff",
+    fontWeight: "600",
   },
 
   carousel: {
@@ -186,4 +223,3 @@ const styles = StyleSheet.create({
     marginVertical: 6,
   },
 });
-

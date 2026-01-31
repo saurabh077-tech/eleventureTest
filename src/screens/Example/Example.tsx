@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 12,
     marginBottom: 12,
+    color:"#000"
   },
   dividerContainer: {
     flexDirection: "row",

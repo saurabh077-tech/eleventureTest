@@ -6880,10 +6880,10 @@ reactotron-core-contract@0.3.2:
   resolved "https://registry.npmjs.org/reactotron-core-contract/-/reactotron-core-contract-0.3.2.tgz"
   integrity sha512-39ZNLfxxV7WEOszekIRg56F6VFZrQk7+Lei+8MccNESX3VbQzs1uex/GNesxk6CMTS6ytwqYIBAgLyc9WX/PaA==
 
-reactotron-react-native-mmkv@^0.2.8:
-  version "0.2.8"
-  resolved "https://registry.npmjs.org/reactotron-react-native-mmkv/-/reactotron-react-native-mmkv-0.2.8.tgz"
-  integrity sha512-Rz6Axaw9ymC8lHFDsJ14wYyMsw8PkfesLwbT570WzB6H5e+savz+0qliE9EtP8U002oFMFThV3FP+WkbzvqN6A==
+reactotron-react-native-mmkv@^0.2.9:
+  version "0.2.9"
+  resolved "https://registry.npmjs.org/reactotron-react-native-mmkv/-/reactotron-react-native-mmkv-0.2.9.tgz"
+  integrity sha512-zOEDEao+gA27IrZYHAHFPYmmSGGvuEKy6wv37WUzA1NdbQDFqPpVNQkDgL9kG5xOXlnUnp39JhHLaAJ63dz9cQ==
 
 reactotron-react-native@^5.1.12:
   version "5.1.12"
